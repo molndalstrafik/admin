@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "project": "Mölndalstrafik",
+  "lastUpdated": null,
+  "lines": [],
+  "stops": [],
+  "routes": [],
+  "timetables": [],
+  "trafficMessages": [],
+  "vehicles": [],
+  "settings": {
+    "refreshIntervalSeconds": 30,
+    "timezone": "Europe/Stockholm"
+  }
+}
