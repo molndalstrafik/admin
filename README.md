@@ -1,17 +1,27 @@
 # Mölndalstrafik – administration
 
 ## Starta
-Packa upp ZIP-filen och öppna `admin/index.html` i en modern webbläsare. Internet krävs för kartor.
+Packa upp ZIP-filen och öppna `admin/index.html` i en modern webbläsare. Internet krävs för kartor (Leaflet/OpenStreetMap hämtas från CDN).
 
 ## Rekommenderad arbetsordning
-1. Lägg in hållplatser. Placera varje hållplats på kartan och lägg till dess hållplatslägen.
-2. Skapa linjer.
-3. Skapa en eller flera körvägar per linje. Välj hållplatser i ordning och välj hållplatsläge för varje. Linjen ritas mellan lägena.
-4. Skapa tidtabell för en körväg. Ange ankomst- och avgångsminuter från startpunkten samt en eller flera avgångstider från start. Exempel: Affären ankomst 2, avgång 3.
-5. Kontrollera allt under Karta och spara en säkerhetskopia.
+1. Lägg in hållplatser. Placera hållplatsen och skapa hållplatslägen på kartan.
+2. Skapa linjer och välj trafikslag, färg och destination.
+3. Skapa en eller flera körvägar per linje. Välj hållplatser i rätt ordning, välj hållplatsläge för varje stopp och rita sträckningen på kartan.
+4. Lägg in tidtabeller med giltighetsdatum, trafikdagar, ankomst-/avgångsminuter och avgångstider.
+5. Kontrollera hållplatskarta, avgångstavlor, reseplanerare och fordonskarta. Spara en säkerhetskopia regelbundet.
+
+## Nya och utökade delar
+- **Reseplanerare:** söker direktresor och resor med ett byte bland registrerade tidtabeller och kontrollerar giltighetsdatum/trafikdag.
+- **Hållplatskarta:** visar hållplatser och hållplatslägen tillsammans med sökbar hållplatslista.
+- **Kommuner:** rita kommunområden genom att klicka ut polygonpunkter på kartan.
+- **Tågspår:** rita och spara spårgeometri. Tågfordon kan kopplas till ett spår och positioneras längs det med 0–100 procent.
+- **Trafikinformation:** separata vyer för att lägga in och visa meddelanden.
+- **To Go:** lokal prototyp med reseformulär, reseförslag, avgångar, biljettvy och konto-vy. Biljettköp/inloggning är inte anslutna.
+- **Fordonskarta:** visar registrerade manuella fordonspositioner, körvägar och tågspår.
+- **Utseende:** Kollektiv-typsnitten och trafikslagsikonerna ligger i `assets/` och används i gränssnittet.
 
 ## Kartor
-OpenStreetMap fungerar direkt med internet. Google Maps kan väljas under Inställningar, men kräver en Google Maps JavaScript API-nyckel med API:t aktiverat och fakturering konfigurerad. Google-läget stöder vanlig karta och satellit.
+OpenStreetMap fungerar utan nyckel. Google Maps kan väljas under Inställningar, men kräver en egen Google Maps JavaScript API-nyckel med API:t aktiverat och fakturering konfigurerad.
 
-## Lagring
-Uppgifterna sparas lokalt i webbläsarens localStorage. De synkas inte automatiskt mellan datorer. Använd Säkerhetskopia för export/import.
+## Lagring och begränsningar
+Uppgifterna sparas lokalt i webbläsarens localStorage. De synkas inte automatiskt mellan datorer. Använd Säkerhetskopia för export/import. Trafik- och fordonsinformation är lokal testdata; livepositioner, biljettbetalning och kontoinloggning kräver externa anslutningar som inte ingår i denna lokala version.
